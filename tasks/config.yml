@@ -1,0 +1,27 @@
+---
+- name: "Ustal grupy z uprawnieniami sudo"
+  ansible.builtin.set_fact:
+    configure_sudo_groups: "{{ ([var_sudo_maintenance_group] + (in_custom_groups | default([]))) }}"
+
+- name: "Brak zdefiniowanych grup do sudo"
+  ansible.builtin.fail:
+    msg: "sudo: nie zdefiniowano zadnej grupy. Sprawdz var_sudo_maintenance_group / in_custom_groups."
+  when: configure_sudo_groups | length == 0
+
+- name: "Upewnij sie ze /etc/sudoers.d jest wlaczone"
+  ansible.builtin.lineinfile:
+    path: /etc/sudoers
+    regexp: "^#?\\s*@includedir\\s+/etc/sudoers\\.d|^#?\\s*#includedir\\s+/etc/sudoers\\.d"
+    line: "@includedir /etc/sudoers.d"
+    state: present
+    validate: "visudo -cf %s"
+
+- name: "Nadaj NOPASSWD dla grup w {{ var_sudo_config_path }}"
+  ansible.builtin.template:
+    src: sudoers_groups.j2
+    dest: "{{ var_sudo_config_path }}"
+    owner: root
+    group: root
+    mode: "0440"
+    validate: "visudo -cf %s"
+  notify: "Validate sudoers"

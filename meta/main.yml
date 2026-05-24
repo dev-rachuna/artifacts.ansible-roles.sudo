@@ -1,0 +1,26 @@
+---
+galaxy_info:
+  role_name: "sudo"
+  namespace: pl_rachuna_net
+  author: maciej-rachuna
+  description: Configure sudo defaults and admin privileges on Debian/Ubuntu and RHEL/CentOS.
+  license: MIT
+  min_ansible_version: "2.12"
+  platforms:
+    - name: Debian
+      versions:
+        - bullseye
+        - bookworm
+    - name: Ubuntu
+      versions:
+        - focal
+        - jammy
+    - name: EL
+      versions:
+        - "7"
+        - "8"
+        - "9"
+    - name: Alpine
+      versions:
+        - all
+dependencies: []

@@ -1,0 +1,17 @@
+---
+var_sudo_config_path: /etc/sudoers.d/ansible-sudo
+
+_var_sudo_maintenance_group_map:
+  Debian: sudo
+  RedHat: wheel
+  Alpine: wheel
+var_sudo_maintenance_group: "{{ _var_sudo_maintenance_group_map[ansible_facts.os_family] | default('sudo') }}"
+
+_var_sudo_packages_map:
+  Debian:
+    - sudo
+  RedHat:
+    - sudo
+  Alpine:
+    - sudo
+var_sudo_packages: "{{ _var_sudo_packages_map[ansible_facts.os_family] | default(['sudo']) }}"

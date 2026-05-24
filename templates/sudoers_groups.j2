@@ -1,0 +1,5 @@
+# {{ ansible_managed }}
+# Ansible role: sudo — NOPASSWD rules for admin groups
+{% for group in configure_sudo_groups %}
+%{{ group }} ALL=(ALL:ALL) NOPASSWD:ALL
+{% endfor %}

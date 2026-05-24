@@ -1,0 +1,12 @@
+---
+- name: "Refresh apt cache (Debian/Ubuntu)"
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: ansible_facts.os_family == "Debian"
+  changed_when: false
+
+- name: "Install sudo package"
+  ansible.builtin.package:
+    name: "{{ var_sudo_packages }}"
+    state: present
